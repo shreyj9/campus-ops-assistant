@@ -124,3 +124,34 @@ Current local regression suite:
 - approximately 1 ms p95 local HTTP latency in the latest demo evaluation
 
 Cloud performance should be reported separately because Vertex AI generation and embedding requests add network/model latency.
+
+
+## Retrieval benchmark
+
+A labeled 20-query benchmark compares the local semantic-only baseline
+against the hybrid lexical + semantic ranking strategy.
+
+| Metric | Semantic only | Hybrid |
+| --- | ---: | ---: |
+| Recall@1 | 0.80 | **0.95** |
+| Recall@3 | 1.00 | **1.00** |
+| MRR | 0.8917 | **0.9750** |
+
+Hybrid ranking improved Recall@1 by **15 percentage points** and MRR by
+**0.0833**, while preserving 100% Recall@3.
+
+The benchmark is implemented in `retrieval_eval.py`; full per-query results
+are stored in `retrieval-evaluation.json`.
+
+## Product experience
+
+The web interface displays:
+
+- explicit provenance for official Georgia Tech sources versus synthetic demo data
+- clickable links to official public sources when available
+- retrieved source excerpts
+- server-side latency
+- lightweight local feedback collection for useful/not-useful responses
+
+Feedback is currently stored in browser local storage for pilot evaluation;
+it is not claimed as production analytics.

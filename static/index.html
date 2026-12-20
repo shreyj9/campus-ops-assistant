@@ -7,6 +7,17 @@
 <style>
 :root{color-scheme:light;--ink:#193232;--muted:#526767;--line:#ccd9d3;--accent:#135f50}
 *{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}main{width:min(760px,calc(100% - 32px));margin:60px auto}h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0;letter-spacing:-.045em}header p,small{color:var(--muted)}.panel{border:1px solid var(--line);background:white;border-radius:18px;padding:clamp(16px,4vw,28px);margin-top:22px}label{display:block;font-weight:650}textarea{width:100%;min-height:94px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;color:inherit;resize:vertical}button{border:1px solid var(--accent);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}button[type=submit]{background:var(--accent);color:white;font-weight:650}button:disabled{opacity:.5;cursor:wait}.examples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.examples button{font-size:.88rem;border-color:var(--line)}ul{padding-left:22px}li{margin:8px 0}h2{margin:0 0 10px;font-size:1.2rem}#answer{white-space:pre-wrap}#status{display:block;margin-top:12px}button:focus-visible,textarea:focus-visible{outline:3px solid #589e8c;outline-offset:2px}
+.source-card{list-style:none;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fafcfb}
+.source-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.source-title{font-weight:650}
+.badge{font-size:.75rem;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.source-link{font-size:.85rem;color:var(--accent)}
+.source-text{font-size:.9rem;color:var(--muted);margin-top:5px}
+#sources{padding-left:0}
+.feedback{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.feedback p{margin:0 0 8px;font-weight:600}
+.feedback button{margin-right:7px}
+.feedback small{display:block;margin-top:8px}
 </style>
 </head>
 <body>
@@ -24,6 +35,12 @@
 </form>
 <section id="result" class="panel" aria-live="polite" hidden>
 <h2>Answer</h2><p id="answer"></p><div id="evidence" hidden><h2>Sources</h2><ul id="sources"></ul></div>
+<div class="feedback">
+<p>Was this answer useful?</p>
+<button type="button" id="helpful">Yes</button>
+<button type="button" id="not-helpful">No</button>
+<small id="feedback-status"></small>
+</div>
 </section>
 </main>
 <script>
@@ -56,7 +73,49 @@ form.addEventListener('submit', async event => {
     sources.replaceChildren();
     data.citations.forEach(source => {
       const row = document.createElement('li');
-      row.textContent = source.id + ' · ' + source.title + ' — ' + source.text;
+      row.className = 'source-card';
+
+      const head = document.createElement('div');
+      head.className = 'source-head';
+
+      const title = document.createElement('span');
+      title.className = 'source-title';
+      title.textContent = source.id + ' · ' + source.title;
+      head.append(title);
+
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = source.synthetic === false
+        ? 'Official GT source'
+        : source.id.startsWith('EQ-')
+          ? 'Synthetic inventory'
+          : 'Synthetic policy';
+      head.append(badge);
+
+      row.append(head);
+
+      if (source.source) {
+        const provider = document.createElement('div');
+        provider.className = 'source-text';
+        provider.textContent = 'Source: ' + source.source;
+        row.append(provider);
+      }
+
+      if (source.url) {
+        const link = document.createElement('a');
+        link.className = 'source-link';
+        link.href = source.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Open official source ↗';
+        row.append(link);
+      }
+
+      const excerpt = document.createElement('div');
+      excerpt.className = 'source-text';
+      excerpt.textContent = source.text;
+      row.append(excerpt);
+
       sources.append(row);
     });
     evidence.hidden = !data.citations.length;
@@ -68,6 +127,40 @@ form.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+const feedbackStatus = document.querySelector('#feedback-status');
+
+function recordFeedback(value) {
+  const item = {
+    helpful: value,
+    question: question.value.trim(),
+    timestamp: new Date().toISOString()
+  };
+
+  const existing = JSON.parse(
+    localStorage.getItem('campusOpsFeedback') || '[]'
+  );
+
+  existing.push(item);
+
+  localStorage.setItem(
+    'campusOpsFeedback',
+    JSON.stringify(existing.slice(-100))
+  );
+
+  feedbackStatus.textContent =
+    value ? 'Thanks for the feedback.' : 'Thanks — this helps identify weak answers.';
+}
+
+document.querySelector('#helpful').addEventListener(
+  'click',
+  () => recordFeedback(true)
+);
+
+document.querySelector('#not-helpful').addEventListener(
+  'click',
+  () => recordFeedback(false)
+);
 </script>
 </body>
 </html>
