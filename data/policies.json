@@ -1,11 +1,60 @@
 [
   {
+    "id": "P-01",
+    "title": "Equipment checkout",
+    "text": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
+    "id": "P-02",
+    "title": "Maintenance and outages",
+    "text": "Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
+    "id": "P-03",
+    "title": "After-hours access",
+    "text": "Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
+    "id": "P-04",
+    "title": "Event equipment and returns",
+    "text": "Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
+    "id": "P-05",
+    "title": "3D printer training",
+    "text": "Complete the prototyping lab orientation before using a 3D printer. Use only lab-approved filament. Book a supervised session for your first print.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
+    "id": "P-06",
+    "title": "Late returns",
+    "text": "If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy.",
+    "category": "synthetic_equipment_policy",
+    "source": "Campus Ops synthetic demo data",
+    "synthetic": true
+  },
+  {
     "id": "GT-REG-01",
-    "title": "Georgia Tech Academic Calendar — Fall 2026",
+    "title": "Georgia Tech Academic Calendar \u2014 Fall 2026",
     "category": "academic_calendar",
     "source": "Georgia Tech Registrar",
     "url": "https://registrar.gatech.edu/current-academic-calendar",
-    "text": "Fall 2026 final instructional class days are December 7-8. The reading period begins December 9. Final exams run December 10-17. The Fall 2026 term ends December 17. The faculty grade submission deadline is December 21 at 12:00 PM Eastern Time. Final grades are available online December 22 after 6:00 PM Eastern Time."
+    "text": "Fall 2026 final instructional class days are December 7-8. The reading period begins December 9. Final exams run December 10-17. The Fall 2026 term ends December 17. The faculty grade submission deadline is December 21 at 12:00 PM Eastern Time. Final grades are available online December 22 after 6:00 PM Eastern Time.",
+    "synthetic": false
   },
   {
     "id": "GT-LIB-01",
@@ -13,7 +62,8 @@
     "category": "library",
     "source": "Georgia Tech Library",
     "url": "https://library.gatech.edu/about/locations",
-    "text": "The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks."
+    "text": "The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks.",
+    "synthetic": false
   },
   {
     "id": "GT-LIB-02",
@@ -21,7 +71,8 @@
     "category": "library",
     "source": "Georgia Tech Library",
     "url": "https://library.gatech.edu/about/visitor-policy",
-    "text": "Non-Georgia Tech affiliated visitors are generally allowed in Georgia Tech Library buildings Monday through Friday from 7:30 AM to 6:00 PM and Saturday and Sunday from 9:00 AM to 5:00 PM. Georgia Tech students, faculty and staff have different access privileges."
+    "text": "Non-Georgia Tech affiliated visitors are generally allowed in Georgia Tech Library buildings Monday through Friday from 7:30 AM to 6:00 PM and Saturday and Sunday from 9:00 AM to 5:00 PM. Georgia Tech students, faculty and staff have different access privileges.",
+    "synthetic": false
   },
   {
     "id": "GT-SC-01",
@@ -29,7 +80,8 @@
     "category": "student_center",
     "source": "Georgia Tech Student and Campus Event Centers",
     "url": "https://studentcenter.gatech.edu/student-center",
-    "text": "The John Lewis Student Center and Stamps Commons includes dining, student programming spaces, meeting spaces, theaters and Tech Rec. The Information Desk provides information about events, building services, directions around campus, lost and found, day lockers and other services."
+    "text": "The John Lewis Student Center and Stamps Commons includes dining, student programming spaces, meeting spaces, theaters and Tech Rec. The Information Desk provides information about events, building services, directions around campus, lost and found, day lockers and other services.",
+    "synthetic": false
   },
   {
     "id": "GT-SC-02",
@@ -37,6 +89,7 @@
     "category": "student_center",
     "source": "Georgia Tech Student and Campus Event Centers",
     "url": "https://www.scpc.studentcenter.gatech.edu/hours",
-    "text": "Normal building access hours for the John Lewis Student Center and Stamps Commons are 7:00 AM to 11:00 PM Monday through Sunday. Special schedules can override normal hours during breaks and holidays, so users should verify current special hours when necessary."
+    "text": "Normal building access hours for the John Lewis Student Center and Stamps Commons are 7:00 AM to 11:00 PM Monday through Sunday. Special schedules can override normal hours during breaks and holidays, so users should verify current special hours when necessary.",
+    "synthetic": false
   }
 ]
