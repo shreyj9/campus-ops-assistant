@@ -1,0 +1,463 @@
+{
+  "semantic_only": {
+    "queries": 20,
+    "recall_at_1": 0.8,
+    "recall_at_3": 1.0,
+    "mrr": 0.8917,
+    "cases": [
+      {
+        "case": "standard loan duration",
+        "query": "How long can I keep borrowed equipment?",
+        "expected": "P-01",
+        "rank": 2,
+        "top3": [
+          "P-04",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "extension approval",
+        "query": "Who approves an extension on an equipment loan?",
+        "expected": "P-01",
+        "rank": 1,
+        "top3": [
+          "P-01",
+          "P-06",
+          "P-04"
+        ]
+      },
+      {
+        "case": "maintenance checkout",
+        "query": "Can equipment under maintenance be checked out?",
+        "expected": "P-02",
+        "rank": 1,
+        "top3": [
+          "P-02",
+          "P-04",
+          "P-01"
+        ]
+      },
+      {
+        "case": "report equipment failure",
+        "query": "How should I report broken lab equipment?",
+        "expected": "P-02",
+        "rank": 2,
+        "top3": [
+          "P-04",
+          "P-02",
+          "P-01"
+        ]
+      },
+      {
+        "case": "after hours approval",
+        "query": "What approval do I need to enter after 8 PM?",
+        "expected": "P-03",
+        "rank": 1,
+        "top3": [
+          "P-03",
+          "GT-REG-01",
+          "GT-LIB-02"
+        ]
+      },
+      {
+        "case": "after hours notice",
+        "query": "How early should I request after-hours access?",
+        "expected": "P-03",
+        "rank": 1,
+        "top3": [
+          "P-03",
+          "GT-SC-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "event reservation",
+        "query": "How far ahead should equipment be reserved for an event?",
+        "expected": "P-04",
+        "rank": 1,
+        "top3": [
+          "P-04",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "damaged event equipment",
+        "query": "Who should I contact if event equipment is damaged?",
+        "expected": "P-04",
+        "rank": 1,
+        "top3": [
+          "P-04",
+          "P-01",
+          "P-06"
+        ]
+      },
+      {
+        "case": "3d printer orientation",
+        "query": "Do I need training before using the 3D printer?",
+        "expected": "P-05",
+        "rank": 1,
+        "top3": [
+          "P-05",
+          "P-06",
+          "P-02"
+        ]
+      },
+      {
+        "case": "first 3d print",
+        "query": "What should I do for my first print session?",
+        "expected": "P-05",
+        "rank": 1,
+        "top3": [
+          "P-05",
+          "P-04",
+          "GT-SC-02"
+        ]
+      },
+      {
+        "case": "late return notice",
+        "query": "Who should I tell if I cannot return an item on time?",
+        "expected": "P-06",
+        "rank": 1,
+        "top3": [
+          "P-06",
+          "P-05",
+          "P-04"
+        ]
+      },
+      {
+        "case": "fall finals dates",
+        "query": "When are Georgia Tech Fall 2026 final exams?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "GT-LIB-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "reading period",
+        "query": "When does the Fall 2026 reading period begin at Georgia Tech?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "GT-LIB-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "final grades",
+        "query": "When are Fall 2026 final grades available online?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "main library address",
+        "query": "Where is the Georgia Tech Main Library?",
+        "expected": "GT-LIB-01",
+        "rank": 2,
+        "top3": [
+          "GT-LIB-02",
+          "GT-LIB-01",
+          "P-05"
+        ]
+      },
+      {
+        "case": "clough address",
+        "query": "Where is Clough Undergraduate Learning Commons?",
+        "expected": "GT-LIB-01",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-01",
+          "GT-LIB-02",
+          "P-03"
+        ]
+      },
+      {
+        "case": "library hours",
+        "query": "Is the Georgia Tech Main Library generally open 24 hours?",
+        "expected": "GT-LIB-01",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-01",
+          "GT-LIB-02",
+          "GT-SC-02"
+        ]
+      },
+      {
+        "case": "visitor weekday access",
+        "query": "What hours can non-GT visitors enter the library on weekdays?",
+        "expected": "GT-LIB-02",
+        "rank": 3,
+        "top3": [
+          "GT-LIB-01",
+          "GT-SC-02",
+          "GT-LIB-02"
+        ]
+      },
+      {
+        "case": "student center information desk",
+        "query": "Can the Student Center help me with lost and found?",
+        "expected": "GT-SC-01",
+        "rank": 1,
+        "top3": [
+          "GT-SC-01",
+          "P-06",
+          "GT-SC-02"
+        ]
+      },
+      {
+        "case": "student center normal hours",
+        "query": "What are the normal John Lewis Student Center building hours?",
+        "expected": "GT-SC-02",
+        "rank": 1,
+        "top3": [
+          "GT-SC-02",
+          "GT-SC-01",
+          "P-06"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "queries": 20,
+    "recall_at_1": 0.95,
+    "recall_at_3": 1.0,
+    "mrr": 0.975,
+    "cases": [
+      {
+        "case": "standard loan duration",
+        "query": "How long can I keep borrowed equipment?",
+        "expected": "P-01",
+        "rank": 2,
+        "top3": [
+          "P-04",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "extension approval",
+        "query": "Who approves an extension on an equipment loan?",
+        "expected": "P-01",
+        "rank": 1,
+        "top3": [
+          "P-01",
+          "P-06",
+          "P-04"
+        ]
+      },
+      {
+        "case": "maintenance checkout",
+        "query": "Can equipment under maintenance be checked out?",
+        "expected": "P-02",
+        "rank": 1,
+        "top3": [
+          "P-02",
+          "P-04",
+          "P-01"
+        ]
+      },
+      {
+        "case": "report equipment failure",
+        "query": "How should I report broken lab equipment?",
+        "expected": "P-02",
+        "rank": 1,
+        "top3": [
+          "P-02",
+          "P-04",
+          "P-01"
+        ]
+      },
+      {
+        "case": "after hours approval",
+        "query": "What approval do I need to enter after 8 PM?",
+        "expected": "P-03",
+        "rank": 1,
+        "top3": [
+          "P-03",
+          "GT-REG-01",
+          "GT-LIB-02"
+        ]
+      },
+      {
+        "case": "after hours notice",
+        "query": "How early should I request after-hours access?",
+        "expected": "P-03",
+        "rank": 1,
+        "top3": [
+          "P-03",
+          "GT-SC-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "event reservation",
+        "query": "How far ahead should equipment be reserved for an event?",
+        "expected": "P-04",
+        "rank": 1,
+        "top3": [
+          "P-04",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "damaged event equipment",
+        "query": "Who should I contact if event equipment is damaged?",
+        "expected": "P-04",
+        "rank": 1,
+        "top3": [
+          "P-04",
+          "P-06",
+          "P-01"
+        ]
+      },
+      {
+        "case": "3d printer orientation",
+        "query": "Do I need training before using the 3D printer?",
+        "expected": "P-05",
+        "rank": 1,
+        "top3": [
+          "P-05",
+          "P-06",
+          "P-02"
+        ]
+      },
+      {
+        "case": "first 3d print",
+        "query": "What should I do for my first print session?",
+        "expected": "P-05",
+        "rank": 1,
+        "top3": [
+          "P-05",
+          "GT-SC-02",
+          "P-04"
+        ]
+      },
+      {
+        "case": "late return notice",
+        "query": "Who should I tell if I cannot return an item on time?",
+        "expected": "P-06",
+        "rank": 1,
+        "top3": [
+          "P-06",
+          "P-04",
+          "GT-REG-01"
+        ]
+      },
+      {
+        "case": "fall finals dates",
+        "query": "When are Georgia Tech Fall 2026 final exams?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "GT-LIB-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "reading period",
+        "query": "When does the Fall 2026 reading period begin at Georgia Tech?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "GT-LIB-02",
+          "GT-LIB-01"
+        ]
+      },
+      {
+        "case": "final grades",
+        "query": "When are Fall 2026 final grades available online?",
+        "expected": "GT-REG-01",
+        "rank": 1,
+        "top3": [
+          "GT-REG-01",
+          "P-01",
+          "P-02"
+        ]
+      },
+      {
+        "case": "main library address",
+        "query": "Where is the Georgia Tech Main Library?",
+        "expected": "GT-LIB-01",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-01",
+          "GT-LIB-02",
+          "GT-REG-01"
+        ]
+      },
+      {
+        "case": "clough address",
+        "query": "Where is Clough Undergraduate Learning Commons?",
+        "expected": "GT-LIB-01",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-01",
+          "GT-LIB-02",
+          "P-03"
+        ]
+      },
+      {
+        "case": "library hours",
+        "query": "Is the Georgia Tech Main Library generally open 24 hours?",
+        "expected": "GT-LIB-01",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-01",
+          "GT-LIB-02",
+          "GT-SC-02"
+        ]
+      },
+      {
+        "case": "visitor weekday access",
+        "query": "What hours can non-GT visitors enter the library on weekdays?",
+        "expected": "GT-LIB-02",
+        "rank": 1,
+        "top3": [
+          "GT-LIB-02",
+          "GT-LIB-01",
+          "GT-SC-02"
+        ]
+      },
+      {
+        "case": "student center information desk",
+        "query": "Can the Student Center help me with lost and found?",
+        "expected": "GT-SC-01",
+        "rank": 1,
+        "top3": [
+          "GT-SC-01",
+          "GT-SC-02",
+          "P-04"
+        ]
+      },
+      {
+        "case": "student center normal hours",
+        "query": "What are the normal John Lewis Student Center building hours?",
+        "expected": "GT-SC-02",
+        "rank": 1,
+        "top3": [
+          "GT-SC-02",
+          "GT-SC-01",
+          "P-04"
+        ]
+      }
+    ]
+  },
+  "delta": {
+    "recall_at_1": 0.15,
+    "recall_at_3": 0.0,
+    "mrr": 0.0833
+  }
+}
