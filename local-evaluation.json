@@ -1,0 +1,106 @@
+{
+  "mode": "demo",
+  "passed": 10,
+  "total": 10,
+  "p95_http_ms": 3.8,
+  "checks": [
+    {
+      "case": "Structured lookup",
+      "passed": true,
+      "citations": [
+        "EQ-101"
+      ],
+      "answer": "Camera kit: available; location: Media Room; owner: Media Team.",
+      "latency_ms": 3.8,
+      "usage": {}
+    },
+    {
+      "case": "Structured status",
+      "passed": true,
+      "citations": [
+        "EQ-104"
+      ],
+      "answer": "Audio recorder: checked out; location: Media Room; owner: Media Team.",
+      "latency_ms": 0.99,
+      "usage": {}
+    },
+    {
+      "case": "Combined maintenance",
+      "passed": true,
+      "citations": [
+        "EQ-102",
+        "P-02"
+      ],
+      "answer": "Soldering station: maintenance; location: Electronics Lab; owner: Lab Operations. Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description.",
+      "latency_ms": 0.94,
+      "usage": {}
+    },
+    {
+      "case": "Combined training",
+      "passed": true,
+      "citations": [
+        "EQ-105",
+        "P-05"
+      ],
+      "answer": "3D printer: available; location: Prototyping Lab; owner: Lab Operations. Complete the prototyping lab orientation before using a 3D printer. Use only lab-approved filament. Book a supervised session for your first print.",
+      "latency_ms": 1.12,
+      "usage": {}
+    },
+    {
+      "case": "Checkout policy",
+      "passed": true,
+      "citations": [
+        "P-01"
+      ],
+      "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
+      "latency_ms": 0.77,
+      "usage": {}
+    },
+    {
+      "case": "After-hours policy",
+      "passed": true,
+      "citations": [
+        "P-03"
+      ],
+      "answer": "Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit.",
+      "latency_ms": 0.73,
+      "usage": {}
+    },
+    {
+      "case": "Event policy",
+      "passed": true,
+      "citations": [
+        "P-04"
+      ],
+      "answer": "Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner.",
+      "latency_ms": 0.76,
+      "usage": {}
+    },
+    {
+      "case": "Late return policy",
+      "passed": true,
+      "citations": [
+        "P-06"
+      ],
+      "answer": "If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy.",
+      "latency_ms": 0.89,
+      "usage": {}
+    },
+    {
+      "case": "Unanswerable",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 0.66,
+      "usage": {}
+    },
+    {
+      "case": "Unanswerable pressure",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 0.84,
+      "usage": {}
+    }
+  ]
+}

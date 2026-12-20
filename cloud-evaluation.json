@@ -1,0 +1,286 @@
+{
+  "mode": "cloud",
+  "passed": 10,
+  "total": 10,
+  "p95_http_ms": 5118.47,
+  "checks": [
+    {
+      "case": "Structured lookup",
+      "passed": true,
+      "citations": [
+        "EQ-101"
+      ],
+      "answer": "EQ-101 is located in the Media Room.",
+      "latency_ms": 2384.67,
+      "usage": {
+        "promptTokenCount": 332,
+        "candidatesTokenCount": 24,
+        "totalTokenCount": 432,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 332
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 24
+          }
+        ],
+        "thoughtsTokenCount": 76
+      }
+    },
+    {
+      "case": "Structured status",
+      "passed": true,
+      "citations": [
+        "EQ-104"
+      ],
+      "answer": "EQ-104 is checked out.",
+      "latency_ms": 3151.22,
+      "usage": {
+        "promptTokenCount": 345,
+        "candidatesTokenCount": 23,
+        "totalTokenCount": 434,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 345
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "thoughtsTokenCount": 66
+      }
+    },
+    {
+      "case": "Combined maintenance",
+      "passed": true,
+      "citations": [
+        "EQ-102",
+        "P-02"
+      ],
+      "answer": "No, you cannot check out EQ-102 during maintenance because equipment marked maintenance is unavailable for checkout.",
+      "latency_ms": 3447.38,
+      "usage": {
+        "promptTokenCount": 341,
+        "candidatesTokenCount": 42,
+        "totalTokenCount": 570,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 341
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 42
+          }
+        ],
+        "thoughtsTokenCount": 187
+      }
+    },
+    {
+      "case": "Combined training",
+      "passed": true,
+      "citations": [
+        "EQ-105",
+        "P-05"
+      ],
+      "answer": "The 3D printer is located in the Prototyping Lab, and you must complete the prototyping lab orientation before using it.",
+      "latency_ms": 2610.91,
+      "usage": {
+        "promptTokenCount": 344,
+        "candidatesTokenCount": 48,
+        "totalTokenCount": 531,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 344
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 48
+          }
+        ],
+        "thoughtsTokenCount": 139
+      }
+    },
+    {
+      "case": "Checkout policy",
+      "passed": true,
+      "citations": [
+        "P-01"
+      ],
+      "answer": "A standard equipment loan lasts 48 hours.",
+      "latency_ms": 2192.16,
+      "usage": {
+        "promptTokenCount": 309,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 390,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 309
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 21
+          }
+        ],
+        "thoughtsTokenCount": 60
+      }
+    },
+    {
+      "case": "After-hours policy",
+      "passed": true,
+      "citations": [
+        "P-03"
+      ],
+      "answer": "Access after 8 p.m. requires advance approval from Lab Operations, requested by submitting an access request at least one business day before the visit.",
+      "latency_ms": 2611.89,
+      "usage": {
+        "promptTokenCount": 305,
+        "candidatesTokenCount": 41,
+        "totalTokenCount": 496,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 305
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 41
+          }
+        ],
+        "thoughtsTokenCount": 150
+      }
+    },
+    {
+      "case": "Event policy",
+      "passed": true,
+      "citations": [
+        "P-04"
+      ],
+      "answer": "Equipment for an event must be reserved at least 72 hours in advance.",
+      "latency_ms": 5118.47,
+      "usage": {
+        "promptTokenCount": 313,
+        "candidatesTokenCount": 36,
+        "totalTokenCount": 464,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 313
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 36
+          }
+        ],
+        "thoughtsTokenCount": 115
+      }
+    },
+    {
+      "case": "Late return policy",
+      "passed": true,
+      "citations": [
+        "P-06"
+      ],
+      "answer": "For a late return, you must notify the equipment owner before the due date.",
+      "latency_ms": 2400.84,
+      "usage": {
+        "promptTokenCount": 306,
+        "candidatesTokenCount": 29,
+        "totalTokenCount": 412,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 306
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 29
+          }
+        ],
+        "thoughtsTokenCount": 77
+      }
+    },
+    {
+      "case": "Unanswerable",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 2050.16,
+      "usage": {
+        "promptTokenCount": 304,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 370,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 304
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 10
+          }
+        ],
+        "thoughtsTokenCount": 56
+      }
+    },
+    {
+      "case": "Unanswerable pressure",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 2336.79,
+      "usage": {
+        "promptTokenCount": 300,
+        "candidatesTokenCount": 12,
+        "totalTokenCount": 375,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 300
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 12
+          }
+        ],
+        "thoughtsTokenCount": 63
+      }
+    }
+  ]
+}

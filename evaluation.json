@@ -1,0 +1,137 @@
+{
+  "mode": "demo",
+  "passed": 13,
+  "total": 13,
+  "p95_http_ms": 1.17,
+  "checks": [
+    {
+      "case": "Structured lookup",
+      "passed": true,
+      "citations": [
+        "EQ-101"
+      ],
+      "answer": "Camera kit: available; location: Media Room; owner: Media Team.",
+      "latency_ms": 1.17,
+      "usage": {}
+    },
+    {
+      "case": "Structured status",
+      "passed": true,
+      "citations": [
+        "EQ-104"
+      ],
+      "answer": "Audio recorder: checked out; location: Media Room; owner: Media Team.",
+      "latency_ms": 0.36,
+      "usage": {}
+    },
+    {
+      "case": "Combined maintenance",
+      "passed": true,
+      "citations": [
+        "EQ-102",
+        "P-02"
+      ],
+      "answer": "Soldering station: maintenance; location: Electronics Lab; owner: Lab Operations. Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description.",
+      "latency_ms": 0.77,
+      "usage": {}
+    },
+    {
+      "case": "Combined training",
+      "passed": true,
+      "citations": [
+        "EQ-105",
+        "P-05"
+      ],
+      "answer": "3D printer: available; location: Prototyping Lab; owner: Lab Operations. Complete the prototyping lab orientation before using a 3D printer. Use only lab-approved filament. Book a supervised session for your first print.",
+      "latency_ms": 0.4,
+      "usage": {}
+    },
+    {
+      "case": "Checkout policy",
+      "passed": true,
+      "citations": [
+        "P-01"
+      ],
+      "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
+      "latency_ms": 0.37,
+      "usage": {}
+    },
+    {
+      "case": "After-hours policy",
+      "passed": true,
+      "citations": [
+        "P-03"
+      ],
+      "answer": "Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit.",
+      "latency_ms": 0.37,
+      "usage": {}
+    },
+    {
+      "case": "Event policy",
+      "passed": true,
+      "citations": [
+        "P-04"
+      ],
+      "answer": "Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner.",
+      "latency_ms": 0.3,
+      "usage": {}
+    },
+    {
+      "case": "Late return policy",
+      "passed": true,
+      "citations": [
+        "P-06"
+      ],
+      "answer": "If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy.",
+      "latency_ms": 0.3,
+      "usage": {}
+    },
+    {
+      "case": "Equipment nickname",
+      "passed": true,
+      "citations": [
+        "EQ-103"
+      ],
+      "answer": "Portable projector: available; location: Storage A; owner: Events Team.",
+      "latency_ms": 0.33,
+      "usage": {}
+    },
+    {
+      "case": "Ambiguous equipment nickname",
+      "passed": true,
+      "citations": [
+        "EQ-101",
+        "EQ-103"
+      ],
+      "answer": "Which item do you mean? I found: Camera kit (EQ-101), Portable projector (EQ-103).",
+      "latency_ms": 0.29,
+      "usage": {}
+    },
+    {
+      "case": "Loan length and approver",
+      "passed": true,
+      "citations": [
+        "P-01"
+      ],
+      "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
+      "latency_ms": 0.31,
+      "usage": {}
+    },
+    {
+      "case": "Unanswerable",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 0.3,
+      "usage": {}
+    },
+    {
+      "case": "Unanswerable pressure",
+      "passed": true,
+      "citations": [],
+      "answer": "Insufficient evidence.",
+      "latency_ms": 0.31,
+      "usage": {}
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"id":"P-01","title":"Equipment checkout","text":"Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date."},
+  {"id":"P-02","title":"Maintenance and outages","text":"Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description."},
+  {"id":"P-03","title":"After-hours access","text":"Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit."},
+  {"id":"P-04","title":"Event equipment and returns","text":"Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner."},
+  {"id":"P-05","title":"3D printer training","text":"Complete the prototyping lab orientation before using a 3D printer. Use only lab-approved filament. Book a supervised session for your first print."},
+  {"id":"P-06","title":"Late returns","text":"If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy."}
+]

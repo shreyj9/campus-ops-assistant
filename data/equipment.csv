@@ -1,0 +1,6 @@
+id,name,location,status,owner,aliases
+EQ-101,Camera kit,Media Room,available,Media Team,camera|av equipment
+EQ-102,Soldering station,Electronics Lab,maintenance,Lab Operations,solder station
+EQ-103,Portable projector,Storage A,available,Events Team,av cart|projector|av equipment
+EQ-104,Audio recorder,Media Room,checked out,Media Team,recorder
+EQ-105,3D printer,Prototyping Lab,available,Lab Operations,printer

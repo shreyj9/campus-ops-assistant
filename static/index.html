@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Ops Assistant</title>
+<style>
+:root{color-scheme:light;--ink:#193232;--muted:#526767;--line:#ccd9d3;--accent:#135f50}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}main{width:min(760px,calc(100% - 32px));margin:60px auto}h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0;letter-spacing:-.045em}header p,small{color:var(--muted)}.panel{border:1px solid var(--line);background:white;border-radius:18px;padding:clamp(16px,4vw,28px);margin-top:22px}label{display:block;font-weight:650}textarea{width:100%;min-height:94px;margin:8px 0 12px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;color:inherit;resize:vertical}button{border:1px solid var(--accent);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}button[type=submit]{background:var(--accent);color:white;font-weight:650}button:disabled{opacity:.5;cursor:wait}.examples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.examples button{font-size:.88rem;border-color:var(--line)}ul{padding-left:22px}li{margin:8px 0}h2{margin:0 0 10px;font-size:1.2rem}#answer{white-space:pre-wrap}#status{display:block;margin-top:12px}button:focus-visible,textarea:focus-visible{outline:3px solid #589e8c;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Campus Ops Assistant</h1><p>Find equipment availability and answers from campus operations policies.</p><small id="mode">Synthetic inventory and policies</small></header>
+<form class="panel">
+<label for="question">What would you like to check?</label>
+<textarea id="question" name="question" required minlength="3" maxlength="500" placeholder="Is EQ-102 available for checkout?"></textarea>
+<button type="submit">Ask question</button><small id="status" role="status"></small>
+<div class="examples" aria-label="Example questions">
+<button type="button">Can I check out EQ-102 during maintenance?</button>
+<button type="button">How long is a standard loan?</button>
+<button type="button">What training is required for the 3D printer?</button>
+</div>
+</form>
+<section id="result" class="panel" aria-live="polite" hidden>
+<h2>Answer</h2><p id="answer"></p><div id="evidence" hidden><h2>Sources</h2><ul id="sources"></ul></div>
+</section>
+</main>
+<script>
+const form = document.querySelector('form');
+const question = document.querySelector('#question');
+const button = form.querySelector('[type=submit]');
+const status = document.querySelector('#status');
+const result = document.querySelector('#result');
+const evidence = document.querySelector('#evidence');
+const sources = document.querySelector('#sources');
+fetch('/health').then(response => response.json()).then(({mode}) => {
+  document.querySelector('#mode').textContent = mode === 'cloud'
+    ? 'Synthetic inventory and policies · Gemini + Qdrant'
+    : 'Synthetic inventory and policies · Local retrieval demo';
+}).catch(() => {});
+form.querySelectorAll('button[type=button]').forEach(example => {
+  example.addEventListener('click', () => { question.value = example.textContent; question.focus(); });
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  button.disabled = true;
+  result.hidden = true;
+  status.textContent = 'Checking inventory and policies…';
+  try {
+    const response = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:question.value.trim()})});
+    if (!response.ok) throw new Error(response.status === 422 ? 'Enter a question of at least three characters.' : 'The service could not answer. Try again.');
+    const data = await response.json();
+    document.querySelector('#answer').textContent = data.answer;
+    sources.replaceChildren();
+    data.citations.forEach(source => {
+      const row = document.createElement('li');
+      row.textContent = source.id + ' · ' + source.title + ' — ' + source.text;
+      sources.append(row);
+    });
+    evidence.hidden = !data.citations.length;
+    status.textContent = Math.round(data.latency_ms) + ' ms server time';
+    result.hidden = false;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
