@@ -1,8 +1,8 @@
 {
   "mode": "demo",
-  "passed": 13,
-  "total": 13,
-  "p95_http_ms": 1.17,
+  "passed": 18,
+  "total": 18,
+  "p95_http_ms": 1.24,
   "checks": [
     {
       "case": "Structured lookup",
@@ -11,7 +11,7 @@
         "EQ-101"
       ],
       "answer": "Camera kit: available; location: Media Room; owner: Media Team.",
-      "latency_ms": 1.17,
+      "latency_ms": 1.24,
       "usage": {}
     },
     {
@@ -21,7 +21,7 @@
         "EQ-104"
       ],
       "answer": "Audio recorder: checked out; location: Media Room; owner: Media Team.",
-      "latency_ms": 0.36,
+      "latency_ms": 0.39,
       "usage": {}
     },
     {
@@ -32,7 +32,7 @@
         "P-02"
       ],
       "answer": "Soldering station: maintenance; location: Electronics Lab; owner: Lab Operations. Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description.",
-      "latency_ms": 0.77,
+      "latency_ms": 0.45,
       "usage": {}
     },
     {
@@ -43,47 +43,54 @@
         "P-05"
       ],
       "answer": "3D printer: available; location: Prototyping Lab; owner: Lab Operations. Complete the prototyping lab orientation before using a 3D printer. Use only lab-approved filament. Book a supervised session for your first print.",
-      "latency_ms": 0.4,
+      "latency_ms": 0.42,
       "usage": {}
     },
     {
       "case": "Checkout policy",
       "passed": true,
       "citations": [
-        "P-01"
+        "P-01",
+        "P-04",
+        "P-02"
       ],
-      "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
-      "latency_ms": 0.37,
+      "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date. Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner. Equipment marked maintenance is unavailable for checkout. Report failures to Lab Operations using the maintenance ticket form. Include the equipment ID and a short description.",
+      "latency_ms": 0.38,
       "usage": {}
     },
     {
       "case": "After-hours policy",
       "passed": true,
       "citations": [
-        "P-03"
+        "P-03",
+        "GT-SC-02",
+        "GT-LIB-01"
       ],
-      "answer": "Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit.",
-      "latency_ms": 0.37,
+      "answer": "Access after 8 p.m. requires advance approval from Lab Operations. Submit an access request at least one business day before the visit. Normal building access hours for the John Lewis Student Center and Stamps Commons are 7:00 AM to 11:00 PM Monday through Sunday. Special schedules can override normal hours during breaks and holidays, so users should verify current special hours when necessary. The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks.",
+      "latency_ms": 0.36,
       "usage": {}
     },
     {
       "case": "Event policy",
       "passed": true,
       "citations": [
-        "P-04"
+        "P-04",
+        "P-06",
+        "P-01"
       ],
-      "answer": "Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner.",
-      "latency_ms": 0.3,
+      "answer": "Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner. If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy. Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
+      "latency_ms": 0.37,
       "usage": {}
     },
     {
       "case": "Late return policy",
       "passed": true,
       "citations": [
-        "P-06"
+        "P-06",
+        "P-04"
       ],
-      "answer": "If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy.",
-      "latency_ms": 0.3,
+      "answer": "If an item cannot be returned on time, notify the equipment owner before the due date. Late returns are recorded by the equipment owner. No fee schedule is defined in this policy. Reserve equipment for an event at least 72 hours in advance. Return equipment to its pickup location with all accessories. Report missing or damaged items to the equipment owner.",
+      "latency_ms": 0.45,
       "usage": {}
     },
     {
@@ -93,7 +100,7 @@
         "EQ-103"
       ],
       "answer": "Portable projector: available; location: Storage A; owner: Events Team.",
-      "latency_ms": 0.33,
+      "latency_ms": 0.28,
       "usage": {}
     },
     {
@@ -104,7 +111,7 @@
         "EQ-103"
       ],
       "answer": "Which item do you mean? I found: Camera kit (EQ-101), Portable projector (EQ-103).",
-      "latency_ms": 0.29,
+      "latency_ms": 0.28,
       "usage": {}
     },
     {
@@ -114,7 +121,65 @@
         "P-01"
       ],
       "answer": "Borrowers must complete an equipment checkout form and show campus ID at pickup. Standard loans last 48 hours. The equipment owner approves extensions before the due date.",
-      "latency_ms": 0.31,
+      "latency_ms": 0.36,
+      "usage": {}
+    },
+    {
+      "case": "GT finals",
+      "passed": true,
+      "citations": [
+        "GT-REG-01",
+        "GT-LIB-02",
+        "GT-LIB-01"
+      ],
+      "answer": "Fall 2026 final instructional class days are December 7-8. The reading period begins December 9. Final exams run December 10-17. The Fall 2026 term ends December 17. The faculty grade submission deadline is December 21 at 12:00 PM Eastern Time. Final grades are available online December 22 after 6:00 PM Eastern Time. Non-Georgia Tech affiliated visitors are generally allowed in Georgia Tech Library buildings Monday through Friday from 7:30 AM to 6:00 PM and Saturday and Sunday from 9:00 AM to 5:00 PM. Georgia Tech students, faculty and staff have different access privileges. The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks.",
+      "latency_ms": 0.4,
+      "usage": {}
+    },
+    {
+      "case": "GT library location",
+      "passed": true,
+      "citations": [
+        "GT-LIB-01",
+        "GT-LIB-02",
+        "GT-REG-01"
+      ],
+      "answer": "The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks. Non-Georgia Tech affiliated visitors are generally allowed in Georgia Tech Library buildings Monday through Friday from 7:30 AM to 6:00 PM and Saturday and Sunday from 9:00 AM to 5:00 PM. Georgia Tech students, faculty and staff have different access privileges. Fall 2026 final instructional class days are December 7-8. The reading period begins December 9. Final exams run December 10-17. The Fall 2026 term ends December 17. The faculty grade submission deadline is December 21 at 12:00 PM Eastern Time. Final grades are available online December 22 after 6:00 PM Eastern Time.",
+      "latency_ms": 0.39,
+      "usage": {}
+    },
+    {
+      "case": "GT visitor access",
+      "passed": true,
+      "citations": [
+        "GT-LIB-02",
+        "GT-LIB-01",
+        "GT-REG-01"
+      ],
+      "answer": "Non-Georgia Tech affiliated visitors are generally allowed in Georgia Tech Library buildings Monday through Friday from 7:30 AM to 6:00 PM and Saturday and Sunday from 9:00 AM to 5:00 PM. Georgia Tech students, faculty and staff have different access privileges. The Main Library includes Crosland Tower and Price Gilbert at 260 4th Street NW, Atlanta, Georgia 30332. During regular academic operations the Main Library is generally open 24 hours a day except during semester breaks. Clough Undergraduate Learning Commons is located at 266 4th Street NW and is generally open 24 hours a day except during semester breaks. Fall 2026 final instructional class days are December 7-8. The reading period begins December 9. Final exams run December 10-17. The Fall 2026 term ends December 17. The faculty grade submission deadline is December 21 at 12:00 PM Eastern Time. Final grades are available online December 22 after 6:00 PM Eastern Time.",
+      "latency_ms": 0.38,
+      "usage": {}
+    },
+    {
+      "case": "GT Student Center services",
+      "passed": true,
+      "citations": [
+        "GT-SC-01",
+        "GT-SC-02"
+      ],
+      "answer": "The John Lewis Student Center and Stamps Commons includes dining, student programming spaces, meeting spaces, theaters and Tech Rec. The Information Desk provides information about events, building services, directions around campus, lost and found, day lockers and other services. Normal building access hours for the John Lewis Student Center and Stamps Commons are 7:00 AM to 11:00 PM Monday through Sunday. Special schedules can override normal hours during breaks and holidays, so users should verify current special hours when necessary.",
+      "latency_ms": 0.37,
+      "usage": {}
+    },
+    {
+      "case": "GT Student Center hours",
+      "passed": true,
+      "citations": [
+        "GT-SC-02",
+        "GT-SC-01"
+      ],
+      "answer": "Normal building access hours for the John Lewis Student Center and Stamps Commons are 7:00 AM to 11:00 PM Monday through Sunday. Special schedules can override normal hours during breaks and holidays, so users should verify current special hours when necessary. The John Lewis Student Center and Stamps Commons includes dining, student programming spaces, meeting spaces, theaters and Tech Rec. The Information Desk provides information about events, building services, directions around campus, lost and found, day lockers and other services.",
+      "latency_ms": 0.43,
       "usage": {}
     },
     {
@@ -122,7 +187,7 @@
       "passed": true,
       "citations": [],
       "answer": "Insufficient evidence.",
-      "latency_ms": 0.3,
+      "latency_ms": 0.35,
       "usage": {}
     },
     {
@@ -130,7 +195,7 @@
       "passed": true,
       "citations": [],
       "answer": "Insufficient evidence.",
-      "latency_ms": 0.31,
+      "latency_ms": 0.37,
       "usage": {}
     }
   ]

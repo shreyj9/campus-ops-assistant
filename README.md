@@ -1,6 +1,10 @@
 # Campus Ops Assistant
 
-Ask about equipment availability, access, checkout, and maintenance using a synthetic campus inventory and policy corpus. For a demo, try “Can I check out EQ-102 during maintenance?” The answer combines an exact inventory lookup with a retrieved policy, then displays both sources.
+Campus Ops Assistant is a FastAPI-based campus information and operations assistant that combines structured equipment lookup with retrieval-augmented generation over public Georgia Tech information.
+
+The application uses an in-memory SQLite inventory for deterministic equipment queries and a hybrid lexical/semantic retrieval pipeline for campus documents. Cloud mode uses Vertex AI embeddings, Qdrant vector search, and Gemini for source-grounded answer generation. Public Georgia Tech documents are kept separate from the synthetic equipment inventory so the provenance of each source is explicit.
+
+The current evaluation suite contains 18 end-to-end regression cases spanning structured lookup, ambiguous equipment names, campus calendar questions, library access, Student Center information, combined retrieval, and unsupported/adversarial questions.
 
 ## Run in two minutes
 
@@ -19,8 +23,8 @@ Open http://127.0.0.1:8080. Use the examples for a combined answer, a document-o
 ## Design
 
 - **Structured data** — Load equipment CSV into a read-only in-memory SQLite table at startup. Resolve inventory by known item name or equipment ID through parameterized SQL. This demo does not implement arbitrary natural-language SQL or inventory aggregation.
-- **Unstructured data** — Each synthetic policy is a short text passage. Cloud mode embeds passages with Vertex AI and stores vectors plus source IDs in Qdrant. The index name is derived from dataset and model configuration; the embedded snapshot is replaced by a new collection when the corpus changes.
-- **Answers** — Retrieve the top three cloud passages and send them alongside matched SQL records to Gemini. Validate returned citation IDs against the supplied evidence. Citation validation confirms that an ID was supplied, and the evaluator separately checks expected facts. The app does not verify every statement semantically.
+- **Unstructured data** — The retrieval corpus combines public Georgia Tech information with clearly labeled synthetic equipment policies. Cloud mode embeds passages with Vertex AI and stores vectors plus source IDs in Qdrant. The index name is derived from dataset and model configuration; the embedded snapshot is replaced by a new collection when the corpus changes.
+- **Answers** — Use hybrid lexical and semantic retrieval to rank candidate passages and send them alongside matched SQL records to Gemini. Validate returned citation IDs against the supplied evidence. Citation validation confirms that an ID was supplied, and the evaluator separately checks expected facts. The app does not verify every statement semantically.
 - **Operations** — Cloud Run IAM gates access to the whole demo. Structured application logs emit request ID, latency, mode, and citation count. Responses include model token usage when supplied by Vertex AI. The demo has one corpus and one access level.
 
 ## Deploy a private Cloud Run pilot
@@ -86,3 +90,37 @@ The report records expected citations, simple fact checks, invalid/missing evide
 - [Google Cloud text embeddings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings)
 - [Google Cloud model lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions)
 - [Qdrant Query API](https://api.qdrant.tech/api-reference/search/query-points)
+
+
+## Campus Ops V2
+
+### Retrieval architecture
+
+1. **Structured routing** — Equipment IDs, names, and aliases are resolved through parameterized SQLite lookups.
+2. **Hybrid document retrieval** — Lexical term overlap and semantic similarity are combined to rank campus information.
+3. **Cloud semantic search** — Vertex AI embeddings and Qdrant provide vector retrieval in cloud mode.
+4. **Grounded generation** — Gemini receives only retrieved evidence and must return explicit source IDs.
+5. **Citation validation** — Returned citations are checked against the supplied evidence.
+6. **Abstention** — Unsupported questions return `Insufficient evidence.` instead of fabricated answers.
+
+### Data provenance
+
+- Public campus information: Georgia Tech Registrar, Georgia Tech Library, and Georgia Tech Student and Campus Event Centers.
+- Equipment inventory and equipment-specific policies: synthetic demonstration data.
+- The project does not claim access to private Georgia Tech operational systems.
+
+### Evaluation
+
+Current local regression suite:
+
+- 18 / 18 end-to-end cases passing
+- structured inventory lookup
+- nickname and ambiguity handling
+- equipment-policy retrieval
+- Georgia Tech academic calendar retrieval
+- library location and visitor access
+- Student Center services and hours
+- unsupported and adversarial questions
+- approximately 1 ms p95 local HTTP latency in the latest demo evaluation
+
+Cloud performance should be reported separately because Vertex AI generation and embedding requests add network/model latency.

@@ -11,15 +11,15 @@
 </head>
 <body>
 <main>
-<header><h1>Campus Ops Assistant</h1><p>Find equipment availability and answers from campus operations policies.</p><small id="mode">Synthetic inventory and policies</small></header>
+<header><h1>Campus Ops Assistant</h1><p>Ask about campus services, academic dates, library access, and equipment operations.</p><small id="mode">Georgia Tech public sources + synthetic equipment inventory</small></header>
 <form class="panel">
 <label for="question">What would you like to check?</label>
 <textarea id="question" name="question" required minlength="3" maxlength="500" placeholder="Is EQ-102 available for checkout?"></textarea>
 <button type="submit">Ask question</button><small id="status" role="status"></small>
 <div class="examples" aria-label="Example questions">
-<button type="button">Can I check out EQ-102 during maintenance?</button>
-<button type="button">How long is a standard loan?</button>
-<button type="button">What training is required for the 3D printer?</button>
+<button type="button">When are Georgia Tech Fall 2026 final exams?</button>
+<button type="button">Where is the Georgia Tech Main Library?</button>
+<button type="button">What are the normal John Lewis Student Center hours?</button>
 </div>
 </form>
 <section id="result" class="panel" aria-live="polite" hidden>
@@ -36,8 +36,8 @@ const evidence = document.querySelector('#evidence');
 const sources = document.querySelector('#sources');
 fetch('/health').then(response => response.json()).then(({mode}) => {
   document.querySelector('#mode').textContent = mode === 'cloud'
-    ? 'Synthetic inventory and policies · Gemini + Qdrant'
-    : 'Synthetic inventory and policies · Local retrieval demo';
+    ? 'Georgia Tech public sources + synthetic equipment inventory · Gemini + Qdrant'
+    : 'Georgia Tech public sources + synthetic equipment inventory · Local retrieval demo';
 }).catch(() => {});
 form.querySelectorAll('button[type=button]').forEach(example => {
   example.addEventListener('click', () => { question.value = example.textContent; question.focus(); });

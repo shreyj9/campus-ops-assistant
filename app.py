@@ -41,6 +41,19 @@ def demo_embedding(value):
     norm = np.linalg.norm(vector)
     return (vector / norm if norm else vector).tolist()
 
+def lexical_score(query, document):
+    query_terms = {
+        word for word in TOKEN.findall(query.lower())
+        if word not in STOP_WORDS
+    }
+    document_terms = {
+        word for word in TOKEN.findall(document.lower())
+        if word not in STOP_WORDS
+    }
+    if not query_terms:
+        return 0.0
+    return len(query_terms & document_terms) / len(query_terms)
+
 
 class Vertex:
     def __init__(self, client, project):
@@ -160,16 +173,63 @@ class Engine:
         result.raise_for_status()
 
     def retrieve(self, question):
+        """
+        Hybrid retrieval:
+        - semantic similarity finds conceptually related documents
+        - lexical overlap rewards exact campus terms, names, dates, and services
+        """
         if self.mode == "cloud":
             vector = self.vertex.embed(question, "RETRIEVAL_QUERY")
+
             response = self.qrequest("POST", "/points/query", json={
-                "query": vector, "limit": 3, "with_payload": True,
+                "query": vector,
+                "limit": 6,
+                "with_payload": True,
             })
             response.raise_for_status()
-            return [point["payload"] for point in response.json()["result"]["points"]]
-        scores = self.matrix @ np.array(demo_embedding(question))
-        ranked = np.argsort(-scores, kind="stable")
-        return [self.docs[index] for index in ranked[:1] if scores[index] >= 0.19]
+
+            candidates = response.json()["result"]["points"]
+
+            ranked = []
+            for point in candidates:
+                doc = point["payload"]
+                lexical = lexical_score(
+                    question,
+                    f"{doc['title']} {doc['text']}"
+                )
+                semantic = float(point.get("score", 0.0))
+
+                hybrid = 0.75 * semantic + 0.25 * lexical
+                ranked.append((hybrid, doc))
+
+            ranked.sort(key=lambda item: item[0], reverse=True)
+
+            return [
+                doc for score, doc in ranked[:3]
+                if score >= 0.18
+            ]
+
+        query_vector = np.array(demo_embedding(question))
+        semantic_scores = self.matrix @ query_vector
+
+        ranked = []
+        for index, doc in enumerate(self.docs):
+            lexical = lexical_score(
+                question,
+                f"{doc['title']} {doc['text']}"
+            )
+            semantic = float(semantic_scores[index])
+
+            hybrid = 0.65 * semantic + 0.35 * lexical
+            ranked.append((hybrid, doc))
+
+        ranked.sort(key=lambda item: item[0], reverse=True)
+
+        return [
+            doc for score, doc in ranked[:3]
+            if score >= 0.16
+        ]
+
 
     def lookup(self, question):
         normalized = question.casefold()
